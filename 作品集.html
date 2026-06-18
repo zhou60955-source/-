@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周婷 · 0→1 运营建设者</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@300;350;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ══════════ DESIGN TOKENS ══════════ */
+  :root {
+    --ink: #1C1917;
+    --ink-light: #44403C;
+    --ink-muted: #78716C;
+    --muted: #A8A29E;
+    --bg: #FBFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E4E0;
+    --border-light: #F0EDE9;
+    --accent: #C2410C;
+    --accent-bg: #FFF7ED;
+    --accent-border: #FED7C3;
+    --dark: #1C1917;
+
+    --serif: 'Noto Serif SC', 'SimSun', serif;
+    --sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --mono: 'Inter', 'SF Mono', monospace;
+
+    --page: 1040px;
+    --space: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: var(--sans);
+    font-size: 15px; font-weight: 350;
+    color: var(--ink); background: var(--bg);
+    line-height: 1.75;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 56px; padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(251,250,248,0.88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(28,25,23,0.05);
+  }
+  .nav-brand { display: flex; align-items: baseline; gap: 8px; }
+  .nav-name { font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--ink); }
+  .nav-slash { color: var(--muted); font-weight: 300; font-size: 13px; }
+  .nav-tagline { font-size: 12px; color: var(--accent); font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── SECTION ── */
+  section { padding: 96px 40px; }
+  .section-inner { max-width: var(--page); margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .section-heading { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 36px); font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 48px; }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 160px 40px 120px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 72px; align-items: center; max-width: var(--page); margin: 0 auto; width: 100%; }
+  .hero-title { font-family: var(--serif); font-size: clamp(44px, 5.5vw, 64px); font-weight: 700; line-height: 1.12; color: var(--ink); margin-bottom: 24px; letter-spacing: -0.015em; }
+  .hero-desc { font-size: 16px; color: var(--ink-light); line-height: 1.85; max-width: 480px; font-weight: 350; }
+  .hero-side { text-align: center; }
+  .hero-photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 28px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06); }
+  .hero-photo-placeholder { width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 28px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .hero-photo-placeholder:hover { border-color: var(--accent-border); }
+  .photo-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  #photoInput { display: none; }
+  .hero-stats { display: flex; justify-content: center; gap: 24px; }
+  .hero-stat-num { font-family: var(--mono); font-size: 24px; font-weight: 500; color: var(--ink); line-height: 1; }
+  .hero-stat-label { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: start; }
+  .about-text p { font-size: 15px; color: var(--ink-light); line-height: 1.85; margin-bottom: 16px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .about-card { background: var(--bg); border: 1px solid var(--border-light); border-radius: 12px; padding: 28px; }
+  .about-card-row { margin-bottom: 20px; }
+  .about-card-row:last-child { margin-bottom: 0; }
+  .about-card-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .about-card-value { font-size: 14px; color: var(--ink-light); line-height: 1.7; }
+  .about-card-value a { color: var(--accent); text-decoration: none; display: block; }
+  .about-card-value a:hover { text-decoration: underline; }
+
+  /* ── THREAD ═══════════════════════════════ */
+  .thread-section { background: var(--bg); }
+  .thread-section .section-heading { text-align: center; }
+  .thread-table { max-width: var(--page); margin: 0 auto; }
+  .thread-row { display: grid; grid-template-columns: 130px repeat(3, 1fr); border-bottom: 1px solid var(--border-light); }
+  .thread-row:last-child { border-bottom: none; }
+  .thread-row-head { border-bottom: 1px solid var(--border-light); }
+  .thread-row-head .thread-cell { padding: 0 24px 28px 0; }
+  .thread-row-head .thread-cell:first-child { padding-right: 24px; }
+  .thread-row-head .thread-cell:last-child { padding-right: 0; }
+  .thread-cell { padding: 20px 24px 20px 0; }
+  .thread-cell:last-child { padding-right: 0; }
+  .thread-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 20px 0; }
+  .thread-num { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+  .thread-industry { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .thread-when { font-size: 13px; color: var(--ink-muted); }
+  .thread-text { font-size: 14px; color: var(--ink-light); line-height: 1.7; }
+  .thread-text strong { color: var(--ink); font-weight: 500; }
+
+  .thread-conclusion { text-align: center; margin-top: 48px; padding-top: 48px; }
+  .thread-conclusion-line { width: 1px; height: 32px; background: var(--border); margin: 0 auto 20px; }
+  .thread-conclusion-eyebrow { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .thread-conclusion-text { font-family: var(--serif); font-size: clamp(16px, 2.2vw, 20px); font-weight: 700; color: var(--ink); line-height: 1.75; max-width: 680px; margin: 0 auto; }
+
+  /* ── PROJECTS ── */
+  .project-card { display: grid; grid-template-columns: 320px 1fr; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-light); background: var(--surface); margin-bottom: 24px; transition: box-shadow 0.3s, transform 0.3s; }
+  .project-card:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.07); transform: translateY(-2px); }
+  .project-card:last-child { margin-bottom: 0; }
+  .project-cover { padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .project-detail { padding: 32px 36px 32px 28px; display: flex; flex-direction: column; gap: 20px; }
+  .project-num { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 12px; }
+  .project-title { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+  .project-org { font-size: 13px; color: var(--ink-muted); }
+  .project-tag { display: inline-flex; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 500; align-self: flex-start; }
+  .project-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .project-text { font-size: 14px; color: var(--ink-light); line-height: 1.75; }
+  .project-results { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--border-light); margin-top: auto; }
+  .result-num { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--ink); line-height: 1; letter-spacing: -0.02em; }
+  .result-label { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* 项目颜色 */
+  .pc1 .project-cover { background: #F1F5F9; }
+  .pc1 .project-title { color: #0F172A; }
+  .pc1 .project-tag { background: #E2E8F0; color: #475569; }
+  .pc2 .project-cover { background: #ECEEEA; }
+  .pc2 .project-title { color: #1C1917; }
+  .pc2 .project-tag { background: #D6D9D2; color: #57534E; }
+  .pc3 .project-cover { background: #FFF7ED; }
+  .pc3 .project-title { color: #7C2D12; }
+  .pc3 .project-tag { background: #FED7C3; color: #9A3412; }
+
+  /* ── VISION ── */
+  .vision-section { background: var(--dark); color: #D6D3D1; }
+  .vision-section .section-eyebrow { color: #E0945F; }
+  .vision-section .section-heading { color: #F5F3F0; margin-bottom: 24px; }
+  .vision-grid {
+    display: grid; grid-template-columns: 1fr 240px;
+    gap: 56px; align-items: start; margin-bottom: 40px;
+  }
+  .vision-statement {
+    font-family: var(--serif); font-size: 20px;
+    line-height: 2; color: #D6D3D1;
+  }
+  .vision-timeline {
+    display: flex; flex-direction: column; gap: 0;
+    padding: 4px 0 0;
+  }
+  .vision-tl-item {
+    display: flex; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .vision-tl-item:last-child { border-bottom: none; padding-top: 18px; }
+  .vision-tl-year {
+    font-family: var(--mono); font-size: 12px; color: #78716C;
+    width: 40px; flex-shrink: 0; padding-top: 1px;
+  }
+  .vision-tl-title { font-size: 14px; font-weight: 500; color: #F5F3F0; margin-bottom: 1px; }
+  .vision-tl-sub { font-size: 12px; color: #A8A29E; }
+  .vision-tl-item:last-child .vision-tl-year { color: #E0945F; }
+  .vision-tl-item:last-child .vision-tl-title { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+  /* skills */
+  .skills-block { padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .skills-row { margin-bottom: 20px; }
+  .skills-row:last-child { margin-bottom: 0; }
+  .skills-row-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #78716C; margin-bottom: 10px; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { padding: 5px 14px; border-radius: 6px; font-size: 13px; color: #A8A29E; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); transition: all 0.2s; }
+  .skill-chip:hover { background: rgba(194,65,12,0.15); color: #F5F3F0; border-color: rgba(194,65,12,0.3); }
+
+  /* ── FOOTER ── */
+  footer { padding: 40px; background: var(--bg); border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-left { font-size: 13px; color: var(--ink-muted); }
+  .footer-left strong { color: var(--ink); font-weight: 600; }
+  .footer-right { display: flex; gap: 24px; }
+  .footer-right a { font-size: 13px; color: var(--ink-muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .footer-right a:hover { color: var(--accent); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-side { display: flex; align-items: center; gap: 24px; text-align: left; }
+    .hero-photo, .hero-photo-placeholder { width: 120px; height: 120px; margin: 0; }
+    .hero-stats { justify-content: flex-start; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .vision-grid { grid-template-columns: 1fr; gap: 40px; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-detail { padding: 28px; }
+    .thread-row { grid-template-columns: 1fr; }
+    .thread-label { padding: 16px 0 4px; }
+    .thread-cell { padding: 0 0 16px; }
+    .thread-row-head .thread-cell { padding: 0 0 20px; }
+    nav { padding: 0 20px; }
+    .nav-links { gap: 20px; }
+    section { padding: 64px 20px; }
+    .hero { padding: 120px 20px 80px; }
+  }
+  @media (max-width: 480px) {
+    .hero-title { font-size: 36px; }
+    .hero-side { flex-direction: column; text-align: center; }
+    .hero-stats { justify-content: center; }
+    .project-results { gap: 16px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-right { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-name">周婷</span>
+    <span class="nav-slash">/</span>
+    <span class="nav-tagline">0→1 运营建设者</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">自我介绍</a>
+    <a href="#proof">能力</a>
+    <a href="#cases">案例</a>
+    <a href="#vision">自我定位</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-title">我不等答案，<br>我去找答案。</h1>
+      <p class="hero-desc">三段经历，三个不同的领域。但是同一件事——在不确定中寻找路径，把模糊的问题变成可执行的方案。</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-photo-placeholder" id="photoPlaceholder" style="display:none;">
+        <label class="photo-inner" for="photoInput">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>添加照片</span>
+        </label>
+        <input type="file" id="photoInput" accept="image/*">
+      </div>
+      <img id="photoPreview" class="hero-photo" src="证件照.jpg" alt="周婷" style="display:block;">
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">3个</div><div class="hero-stat-label">跨行业项目</div></div>
+        <div><div class="hero-stat-num">3个</div><div class="hero-stat-label">独立验证</div></div>
+        <div><div class="hero-stat-num">1套</div><div class="hero-stat-label">可迁移方法</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="about-section reveal" id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">自我介绍</div>
+    <h2 class="section-heading">你好，我是周婷</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>北京师范大学全球环境变化专业硕士，2026届毕业生。</p>
+        <p>过去几年，我参与过政府项目、教育实践和互联网运营等不同类型的工作。虽然场景不同，但我始终在解决同一类问题：面对缺少成熟经验和标准流程的任务，快速理解需求、搭建解决方案，并推动项目落地。</p>
+        <p>在丰台区森林城市项目中，我设计线上调研流程并完成1万余块标识牌配置；在生态科普项目中，我参与课程体系设计与教学实践；在运营实践中，我从0搭建内容并持续迭代运营策略。</p>
+        <p>这些经历让我逐渐形成自己的工作方式：<strong>先理解问题，再设计机制，最后通过持续迭代把方案变成结果。</strong></p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-row">
+          <div class="about-card-label">教育背景</div>
+          <div class="about-card-value">北京师范大学师大 · 硕士 · 2026届</div>
+        </div>
+        <div class="about-card-row">
+          <div class="about-card-label">所在地</div>
+          <div class="about-card-value">北京</div>
+        </div>
+        <div class="about-card-row">
+          <div class="about-card-label">联系方式</div>
+          <div class="about-card-value">
+            <a href="tel:17690701693">17690701693</a>
+            <a href="mailto:202321051263@mail.bnu.edu.cn">202321051263@mail.bnu.edu.cn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ THREAD ═══════════ -->
+<section class="thread-section reveal" id="proof">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="text-align:center">能力</div>
+    <h2 class="section-heading">不同场景，同一种解决问题的方式</h2>
+
+    <div class="thread-table">
+      <!-- head -->
+      <div class="thread-row thread-row-head">
+        <div class="thread-cell"></div>
+        <div class="thread-cell">
+          <div class="thread-num">01</div>
+          <div class="thread-industry">互联网运营</div>
+          <div class="thread-when">易车 · 2025—2026</div>
+        </div>
+        <div class="thread-cell">
+          <div class="thread-num">02</div>
+          <div class="thread-industry">政府项目</div>
+          <div class="thread-when">北师大 · 2023—2024</div>
+        </div>
+        <div class="thread-cell">
+          <div class="thread-num">03</div>
+          <div class="thread-industry">教育产品</div>
+          <div class="thread-when">北师大 · 2024—2025</div>
+        </div>
+      </div>
+      <!-- 挑战 -->
+      <div class="thread-row">
+        <div class="thread-label">🔍 面对的问题</div>
+        <div class="thread-cell"><div class="thread-text"><strong>平台规则不透明，全行业无先例。</strong>没有SOP，没有模板，每一步都要自己摸索。</div></div>
+        <div class="thread-cell"><div class="thread-text"><strong>11,436块标识牌 × 360个绿地。</strong>跨街道信息采集无现成流程，线下操作效率极低。</div></div>
+        <div class="thread-cell"><div class="thread-text"><strong>不同年龄段认知差异大。</strong>内容深了跟不上，浅了没意义，没有标准答案。</div></div>
+      </div>
+      <!-- 解法 -->
+      <div class="thread-row">
+        <div class="thread-label">💡 我的解法</div>
+        <div class="thread-cell"><div class="thread-text">利用主播<strong>测试资源</strong>——反馈信息，整理归纳，为主播提供内容优化建议；建立开播监控与催播机制，持续跟进工会开播情况</div></div>
+        <div class="thread-cell"><div class="thread-text"><strong>拆分优先级 + 线上化替代。</strong>第一批次集中处理归属明确公园，用在线问卷替代线下逐一沟通。</div></div>
+        <div class="thread-cell"><div class="thread-text">不闭门造车。<strong>找一线老师访谈</strong>，了解不同年级孩子的兴趣点和课堂特点，用真实反馈替代主观判断。</div></div>
+      </div>
+      <!-- 输出 -->
+      <div class="thread-row">
+        <div class="thread-label">📋 系统化输出</div>
+        <div class="thread-cell"><div class="thread-text">将经验整理为<strong>完整全流程SOP</strong>，覆盖账号绑定、加白审核、留资卡片等全环节。</div></div>
+        <div class="thread-cell"><div class="thread-text"><strong> ArcGIS + Excel 可视化分配模型</strong>，将空间数据转化为可执行清单，协调多方资源推动落地。</div></div>
+        <div class="thread-cell"><div class="thread-text"><strong>标准化课程模板</strong>——「教学目标—互动机制—物料配置」可复制框架，三套差异化方案。</div></div>
+      </div>
+    </div>
+
+    <div class="thread-conclusion reveal">
+      <div class="thread-conclusion-line"></div>
+      <div class="thread-conclusion-eyebrow">总结</div>
+      <div class="thread-conclusion-text">摸清需求、建立流程、结果可复制。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section class="reveal" id="cases">
+  <div class="section-inner">
+    <div class="section-eyebrow">项目案例</div>
+    <h2 class="section-heading">不同项目，相同的工作逻辑</h2>
+
+    <!-- 互联网 -->
+    <div class="project-card pc1">
+      <div class="project-cover">
+        <div>
+          <div class="project-num">01 / 互联网运营</div>
+          <div class="project-title">小红书汽车留资<br>从0搭建</div>
+          <div class="project-org">易车 · 增长策略中心</div>
+        </div>
+        <div class="project-tag">首个入驻案例</div>
+      </div>
+      <div class="project-detail">
+        <div>
+          <div class="project-label">挑战</div>
+          <div class="project-text">平台生态规则不透明，全行业无先例。从企业号申请到留资卡片创建，每一步都是未知。</div>
+        </div>
+        <div>
+          <div class="project-label">做法</div>
+          <div class="project-text">把主播变成测试资源——让他们去试平台边界，把结果反馈给我。一个人的摸索变成一群人同时跑，再系统归纳成规律。</div>
+        </div>
+        <div class="project-results">
+          <div><div class="result-num">1周</div><div class="result-label">账号上线周期（原2-3周）</div></div>
+          <div><div class="result-num">15+</div><div class="result-label">工会深度绑定</div></div>
+          <div><div class="result-num">30+</div><div class="result-label">工会运营管理</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 政府 -->
+    <div class="project-card pc2">
+      <div class="project-cover">
+        <div>
+          <div class="project-num">02 / 政府项目执行</div>
+          <div class="project-title">丰台区生态标识牌<br>分配与落地</div>
+          <div class="project-org">北京师范大学 · 项目骨干</div>
+        </div>
+        <div class="project-tag">全流程参与</div>
+      </div>
+      <div class="project-detail">
+        <div>
+          <div class="project-label">挑战</div>
+          <div class="project-text">11,436块标识牌需精准分配至360个绿地，跨街道信息采集流程空白，线下操作效率低、出错率高。</div>
+        </div>
+        <div>
+          <div class="project-label">做法</div>
+          <div class="project-text">拆分优先级：归属明确的大公园第一批次先行。用线上问卷替代线下逐一沟通，一个月内让项目先转起来。</div>
+        </div>
+        <div class="project-results">
+          <div><div class="result-num">11,436</div><div class="result-label">块标识牌精准分配</div></div>
+          <div><div class="result-num">95%+</div><div class="result-label">数据准确率</div></div>
+          <div><div class="result-num">30%</div><div class="result-label">管理效率提升</div></div>
+          <div><div class="result-num">按期</div><div class="result-label">项目交付</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 教育 -->
+    <div class="project-card pc3">
+      <div class="project-cover">
+        <div>
+          <div class="project-num">03 / 教育产品设计</div>
+          <div class="project-title">森林生态科普课程<br>设计与落地</div>
+          <div class="project-org">北京师范大学 · 项目骨干</div>
+        </div>
+        <div class="project-tag">校级推广案例</div>
+      </div>
+      <div class="project-detail">
+        <div>
+          <div class="project-label">挑战</div>
+          <div class="project-text">课程覆盖全年龄段小学生，认知边界难把握——深了跟不上，浅了没意义，靠主观判断极易出错。</div>
+        </div>
+        <div>
+          <div class="project-label">做法</div>
+          <div class="project-text">不闭门造车——直接找一线老师访谈，了解不同年级兴趣点和课堂特点。基于真实反馈设计三套差异化方案，亲自负责中年级试点执行。</div>
+        </div>
+        <div class="project-results">
+          <div><div class="result-num">40%</div><div class="result-label">学生参与率提升</div></div>
+          <div><div class="result-num">3套</div><div class="result-label">差异化课程方案</div></div>
+          <div><div class="result-num">校级</div><div class="result-label">科技成果转化推广</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ VISION ═══════════ -->
+<section class="vision-section reveal" id="vision">
+  <div class="section-inner">
+    <div class="section-eyebrow">自我定位</div>
+    <h2 class="section-heading">从0到1探索，是我的核心能力</h2>
+
+    <div class="vision-grid">
+      <div class="vision-statement">
+        我对自己的定位是一个能够在模糊环境中完成从0到1探索的人。面对新问题时，我习惯先拆解需求、厘清关键矛盾，再通过方案设计和持续迭代推动落地。无论是实习、科研项目、还是实践活动，我都更关注如何把一个抽象目标转化为可执行、可验证的结果。
+      </div>
+      <div class="vision-timeline">
+        <div class="vision-tl-item">
+          <div class="vision-tl-year">2023</div>
+          <div>
+            <div class="vision-tl-title">政府项目执行</div>
+            <div class="vision-tl-sub">从0建立分配流程</div>
+          </div>
+        </div>
+        <div class="vision-tl-item">
+          <div class="vision-tl-year">2024</div>
+          <div>
+            <div class="vision-tl-title">教育产品设计</div>
+            <div class="vision-tl-sub">从0建立课程体系</div>
+          </div>
+        </div>
+        <div class="vision-tl-item">
+          <div class="vision-tl-year">2025</div>
+          <div>
+            <div class="vision-tl-title">互联网运营搭建</div>
+            <div class="vision-tl-sub">从0建立业务SOP</div>
+          </div>
+        </div>
+        <div class="vision-tl-item">
+          <div class="vision-tl-year">→</div>
+          <div>
+            <div class="vision-tl-title">0→1 运营负责人</div>
+            <div class="vision-tl-sub">帮团队在新领域开荒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-block">
+      <div class="skills-row">
+        <div class="skills-row-label">核心能力</div>
+        <div class="skills-tags">
+          <span class="skill-chip">流程SOP设计</span>
+          <span class="skill-chip">需求梳理与拆解</span>
+          <span class="skill-chip">跨部门资源协调</span>
+          <span class="skill-chip">用户调研与访谈</span>
+          <span class="skill-chip">项目进度管理</span>
+        </div>
+      </div>
+      <div class="skills-row">
+        <div class="skills-row-label">工具</div>
+        <div class="skills-tags">
+          <span class="skill-chip">数据分析</span>
+          <span class="skill-chip">Python · SPSS</span>
+          <span class="skill-chip">数据可视化</span>
+          <span class="skill-chip">Origin · Illustrator</span>
+          <span class="skill-chip">Figma 原型设计</span>
+          <span class="skill-chip">Claude Code · AI工具</span>
+        </div>
+      </div>
+      <div class="skills-row">
+        <div class="skills-row-label">特质</div>
+        <div class="skills-tags">
+          <span class="skill-chip">逻辑清晰</span>
+          <span class="skill-chip">执行力强</span>
+          <span class="skill-chip">自我驱动力</span>
+          <span class="skill-chip">高学习敏感度</span> 
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-left"><strong>周婷</strong> · 北京师范大学 全球环境变化 硕士 2026届</div>
+  <div class="footer-right">
+    <a href="tel:17690701693"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>17690701693</a>
+    <a href="mailto:202321051263@mail.bnu.edu.cn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>202321051263@mail.bnu.edu.cn</a>
+  </div>
+</footer>
+
+<script>
+  // Photo upload
+  const input = document.getElementById('photoInput');
+  const placeholder = document.getElementById('photoPlaceholder');
+  const preview = document.getElementById('photoPreview');
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      preview.src = ev.target.result;
+      preview.style.display = 'block';
+      placeholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
